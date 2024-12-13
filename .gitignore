@@ -1,0 +1,5 @@
+.env
+application_default_credentials.json
+gcloud/
+credentials.db
+access_tokens.db

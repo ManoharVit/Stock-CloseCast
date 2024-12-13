@@ -1,0 +1,2 @@
+# Leave unset so wandb.login uses WANDB_API_KEY from the environment.
+WANDB_API_KEY: null
