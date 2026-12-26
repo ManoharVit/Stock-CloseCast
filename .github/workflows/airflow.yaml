@@ -1,0 +1,25 @@
+name: Initialize Airflow
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  initialize:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate configuration and initialize Airflow
+        working-directory: pipeline/airflow
+        env:
+          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+          _AIRFLOW_WWW_USER_PASSWORD: ${{ secrets.AIRFLOW_ADMIN_PASSWORD }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          AIRFLOW__SMTP__SMTP_PASSWORD: ${{ secrets.AIRFLOW__SMTP__SMTP_PASSWORD }}
+        run: |
+          docker compose config --quiet
+          docker compose up --no-build --exit-code-from airflow-init airflow-init
